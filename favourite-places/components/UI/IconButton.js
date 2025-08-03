@@ -1,0 +1,26 @@
+import { Pressable, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+export default function IconButton({ icon, size, color, onPress }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) =>
+        pressed ? [styles.button, styles.pressed] : [styles.button]
+      }
+    >
+      <Ionicons name={icon} size={size} color={color} />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    padding: 8,
+    margin: 4,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});
